@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Math4Fun</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --fg: #e8eaf2;
+      --muted: #9aa0b4;
+      --accent: #ff3b81;
+      --card: #141826;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+    body {
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+    header { margin-bottom: 32px; }
+    h1 { font-size: 32px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 18px; margin: 32px 0 8px; color: var(--accent); letter-spacing: 0.02em; text-transform: uppercase; }
+    p, li { color: var(--fg); }
+    .muted { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,59,129,.4); }
+    a:hover { border-bottom-color: var(--accent); }
+    ul { padding-left: 20px; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+    footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Math4Fun — Privacy Policy</h1>
+    <p class="muted">Effective 4 June 2026</p>
+  </header>
+
+  <div class="card">
+    <strong>Short version:</strong> Child profiles, progress, prompts, and parent PINs all stay on your device. The only outbound network calls are an anonymous feedback &thinsp;&#x1F44D;&thinsp;/&thinsp;&#x1F44E; event you can disable, and the optional one-time download of the AI Tutor model.
+  </div>
+
+  <h2>Stored only on your device</h2>
+  <p>The following are stored locally on your iPhone or iPad and are <em>never</em> transmitted to us or any third party:</p>
+  <ul>
+    <li>Child profiles (nickname, avatar, year level, daily/weekly goals, credit settings)</li>
+    <li>Parent PIN hash (SHA-256; the PIN itself is never stored)</li>
+    <li>Recovery challenge question and answer hash</li>
+    <li>Exercise sessions, attempts, and history</li>
+    <li>Streaks, credits, and reward state</li>
+    <li>Whiteboard drawings</li>
+    <li>Photo-library avatars you choose for a child</li>
+  </ul>
+  <p>Deleting the app removes all of the above.</p>
+
+  <h2>On-device AI tutor</h2>
+  <p>If you choose to download the AI Math Tutor (~700&thinsp;MB), it runs entirely on your device. <strong>Hints, explanations, and your child&rsquo;s prompts are processed locally and never sent over the internet.</strong> The model file itself is downloaded from our Amazon S3 distribution origin via Amazon CloudFront &mdash; only standard CloudFront access logs (IP, timestamp, file requested) are produced by that one-time download, and we do not associate them with any user.</p>
+
+  <h2>Optional anonymous feedback</h2>
+  <p>If you tap a &thinsp;&#x1F44D; or &thinsp;&#x1F44E; thumb on a question or exercise, the app sends a small JSON event containing the exercise/question identifiers, your rating, the optional free-text comment, and your app version. <strong>No child profile data, name, email, or location is included.</strong></p>
+  <p>These events are sent to an HTTPS endpoint we operate on Amazon Web Services in the <code>us-west-2</code> (Oregon) region. The pipeline is:</p>
+  <ul>
+    <li><strong>Amazon Cognito Identity Pool (unauthenticated)</strong> &mdash; produces a short-lived AWS credential. No login, no account, no persistent identifier.</li>
+    <li><strong>Amazon API Gateway</strong> &mdash; receives the SigV4-signed POST.</li>
+    <li><strong>AWS Lambda</strong> &mdash; validates the payload and forwards it.</li>
+    <li><strong>Amazon Data Firehose &rarr; Amazon S3</strong> &mdash; stores events as compressed Parquet files for product analytics.</li>
+  </ul>
+  <p>Feedback is used solely to improve question quality. We do not sell it, share it with third parties, or use it for advertising. You can disable feedback entirely in <em>Parent Portal &rarr; Settings &rarr; Feedback</em>.</p>
+
+  <h2>Optional anonymous analytics</h2>
+  <p>If enabled, the app sends similar anonymous events for high-level usage (app launch, page views, crashes) to the same Firehose pipeline. The same anonymity guarantees apply. You can disable analytics in <em>Parent Portal &rarr; Settings &rarr; Analytics</em>.</p>
+
+  <h2>Children&rsquo;s privacy</h2>
+  <p>Math4Fun is designed for children. We collect no personal information from children. We do not require accounts, email addresses, or names. The only &ldquo;name&rdquo; present is the free-text nickname you choose locally for a child profile, and it stays on the device. The app complies with the Children&rsquo;s Online Privacy Protection Act (COPPA) and the Apple App Store&rsquo;s policies for apps designed for children.</p>
+
+  <h2>No advertising</h2>
+  <p>Math4Fun shows no advertisements and contains no third-party advertising SDKs.</p>
+
+  <h2>Data retention</h2>
+  <p>Anonymous feedback and analytics events, when enabled, are retained in our S3 bucket for up to 24 months and then deleted. There is no way to associate an event with an individual user because no identifier is collected.</p>
+
+  <h2>Your rights</h2>
+  <p>Because we collect no personal data, there is no account to delete and no profile to export. Removing the app from your device removes every piece of data Math4Fun has stored locally.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy ever changes, the new version will be posted here and the effective date above will be updated.</p>
+
+  <h2>Contact</h2>
+  <p>Email <a href="mailto:coco_co88@hotmail.com?subject=Math4Fun%20privacy">coco_co88@hotmail.com</a>.</p>
+
+  <footer>
+    <p><a href="./support.html">Support</a> &middot; &copy; 2026 Romain Vivier</p>
+  </footer>
+</body>
+</html>
